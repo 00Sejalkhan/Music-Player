@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Music Player</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Dynamic Blurred Background Image -->
+  <div class="bg-blur" id="bgBlur"></div>
+  <div class="bg-overlay"></div>
+
+  <main class="player-wrapper">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <!-- <i class="fa-brands fa-spotify"></i> -->
+       <i class="fa-brands fa-apple"></i>
+      <span>Music Player</span>
+    </header>
+
+    <!-- 3D Stacked Cover Flow Carousel -->
+    <section class="carousel-container" id="carouselContainer">
+      <!-- Cards dynamically injected via JS -->
+    </section>
+
+    <!-- Tagline / Subtitle -->
+    <p class="tagline" id="taglineText">Select a track or press play to enjoy</p>
+
+    <!-- Glassmorphism Floating Control Dock -->
+    <section class="control-dock">
+      <!-- Left Playback Buttons -->
+      <div class="playback-controls">
+        <button id="prevBtn" class="icon-btn" title="Previous">
+          <i class="fa-solid fa-backward"></i>
+        </button>
+        <button id="playPauseBtn" class="icon-btn play-btn" title="Play / Pause">
+          <i class="fa-solid fa-play" id="playPauseIcon"></i>
+        </button>
+        <button id="nextBtn" class="icon-btn" title="Next">
+          <i class="fa-solid fa-forward"></i>
+        </button>
+      </div>
+
+      <!-- Center Mini Track Pill + Progress Bar -->
+      <div class="now-playing-pill">
+        <img id="miniCover" src="" alt="Album Art" />
+        <div class="track-details">
+          <div class="track-meta-top">
+            <div>
+              <h4 id="songTitle">Song Title</h4>
+              <p id="songArtist">Artist Name</p>
+            </div>
+            <span class="time-display">
+              <span id="currentTime">0:00</span> / <span id="totalDuration">0:00</span>
+            </span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Utility Controls (Autoplay, Playlist, Volume) -->
+      <div class="extra-controls">
+        <button id="autoplayBtn" class="icon-btn active-toggle" title="Autoplay: ON">
+          <i class="fa-solid fa-repeat"></i>
+        </button>
+
+        <button id="playlistToggleBtn" class="icon-btn" title="Toggle Playlist">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+
+        <div class="volume-wrapper">
+          <button id="muteBtn" class="icon-btn" title="Mute / Unmute">
+            <i class="fa-solid fa-volume-high" id="volumeIcon"></i>
+          </button>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Playlist Drawer -->
+    <section class="playlist-drawer" id="playlistDrawer">
+      <div class="playlist-header">
+        <h3>Up Next & Playlist</h3>
+        <span id="playlistCount">0 Tracks</span>
+      </div>
+      <ul class="playlist-list" id="playlistList">
+        <!-- Playlist items injected via JS -->
+      </ul>
+    </section>
+
+    <footer class="player-footer">
+      <span>HTML • CSS • JavaScript Music Player</span>
+    </footer>
+  </main>
+
+  <!--  Audio Element -->
+  <audio id="audioPlayer" preload="metadata"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
